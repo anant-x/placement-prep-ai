@@ -1,0 +1,185 @@
+[span] PrepSetu
+[a] Mock Interviews
+[a] Practice Hub
+[a] Company Kits
+[a] Sample Report
+[a] Start Interview
+[p] Built for Indian campus placements
+[h1] Crack your campus placement interview before the real one.
+[p] PrepSetu
+[p] helps BTech freshers practise realistic DSA, CS fundamentals, project and HR rounds, then turns each answer into scores, follow-ups and a personalised improvement plan.
+[span] 500+ diagnostic mocks
+[span] Question-level scoring
+[span] 7-day improvement plan
+[a] Start Interview
+[a] View Sample Report
+[p] Login required - 500+ diagnostic mocks - instant feedback
+[span] 500
+[p] complete diagnostic mocks
+[p] Focused interviews give students a readiness score, question evidence and the next practice direction.
+[p] Evidence
+[p] Every score links back to what the student actually said.
+[p] Retry loop
+[p] Weak answers turn into the next practice task.
+[p] Account saved
+[p] Students log in before mocks so reports and practice context stay connected.
+[p] See exactly where you need to improve
+[h2] Realistic interviews that adapt to the student.
+[p] PrepSetu
+[p] runs one question at a time, listens for depth, asks follow-ups and turns each answer into a concrete placement-readiness signal.
+[span] Live mock interview
+[div] AI listening
+[span] AI Interviewer
+[div] Explain the difference between process and thread in operating systems.
+[span] You
+[div] A process is an independent program with its own memory space. Threads share memory within a process and are lighter to create.
+[span] waiting for next answer
+[div] Candidate answer box - practice mode keeps hints visible, real mode locks feedback until the end.
+[p] 08:42
+[p] Timer
+[p] 2/5
+[p] Question
+[p] Technical
+[p] Follow-ups
+[p] Live readiness signal
+[p] Strong definition. Add synchronization terms and an example to improve conceptual depth.
+[h3] Structured answer practice
+[p] Students answer in a focused interview flow with timers, clarification prompts and feedback tied to the actual response.
+[h3] Practice and real modes
+[p] Practice mode gives hints and retries. Real interview mode hides help, limits time and releases feedback after completion.
+[h3] Placement readiness engine
+[p] Repeated mocks build a trend across DBMS, OS, DSA, projects, HR communication and company-specific expectations.
+[p] How it works
+[h2] Student selects target company, completes interview, receives report.
+[p] The product loop is simple: configure the target, answer one realistic question at a time, and use the report to retry smarter.
+[p] Interview setup
+[h3] Configure your mock
+[span] Login required
+[span] Target role
+[span] Software Developer
+[span] Interview round
+[span] Complete mock interview
+[span] Company type
+[span] Service-based
+[span] Target company
+[span] TCS
+[span] Difficulty
+[span] Intermediate
+[span] Personalisation
+[span] Resume, project, weak topics
+[a] Start Interview
+[p] Live mock
+[h3] Technical interview for TCS
+[span] 10:00
+[p] Question 1 of 3
+[p] Explain one concept from DBMS deeply enough that I can judge your fundamentals. Include an example, a trade-off and one common misconception.
+[span] Type Answer
+[span] Ask Clarification
+[span] Skip
+[div] Practice mode can show hints and instant feedback. Real interview mode saves scoring until the end.
+[p] Sample report
+[h2] Placement readiness reports students would return for.
+[p] Every score should explain what was correct, what was missing and what to practise next.
+[span] Example result
+[p] Placement readiness
+[p] out of 100
+[p] Ready for service-based technical rounds. DBMS depth, DSA optimisation and project explanation need work for product-based rounds.
+[a] View Sample Report
+[span] Technical accuracy
+[span] Conceptual depth
+[span] Communication
+[span] Confidence
+[span] Problem-solving
+[span] Follow-up performance
+[p] Your personalised preparation dashboard
+[h2] Dashboard that makes the next mock obvious.
+[p] Persistent history turns one interview into a coaching loop, with weaker areas feeding the next session.
+[p] First readiness score
+[p] After 1 mock
+[p] Generated from a completed interview, not a static quiz.
+[p] Interview history
+[p] Attempt-by-attempt
+[p] Retry comparisons show whether answers are improving.
+[p] Weak topics
+[p] From missed evidence
+[p] Built from answer gaps, examples and follow-up handling.
+[p] Recommended task
+[p] One next action
+[p] Picked from the highest-impact gap after scoring.
+[span] Example dashboard
+[span] DBMS
+[span] Operating Systems
+[span] Computer Networks
+[span] OOP
+[span] HR Communication
+[span] DSA
+[p] Practice one skill every day
+[h2] Give students a reason to return between full mocks.
+[p] Use daily practice, project preparation, HR answers and DSA drills between full mock interviews.
+[a] Open Practice Hub
+[h3] Daily placement challenge
+[p] One DSA, CS fundamentals, HR and aptitude rep with streak and accuracy tracking.
+[h3] Project explanation trainer
+[p] Generate a 30-second pitch, 2-minute pitch, likely questions and weak points.
+[h3] Answer recording
+[p] Record, replay and analyze filler words, repeated words, pace and long pauses.
+[p] Company preparation
+[h2] Company-aware pages that lead into the right mock.
+[p] Each company kit contains preparation guidance and routes into the relevant interview setup.
+[h3] TCS interview preparation
+[p] Service-based fundamentals, communication and project explanation
+[h3] Infosys interview questions
+[p] Aptitude, OOP, DBMS and HR confidence
+[h3] Software developer mock interview
+[p] DSA optimisation, trade-offs and follow-up depth
+[h3] DBMS interview questions
+[p] Indexing, transactions, joins and follow-up performance
+[h3] HR interview for freshers
+[p] Concise stories, confidence and communication score
+[h3] BTech placement preparation
+[p] Full placement-season loop with readiness tracking
+[p] Pricing
+[h2] Choose the plan that matches your placement deadline.
+[p] Monthly practice, a 3-month placement sprint and urgent 72-hour interview prep are available from the pricing page.
+[h3] Monthly Practice
+[p] ₹299
+[p] Eight mock interviews per month, daily practice and readiness reports for steady placement prep.
+[a] View Monthly
+[span] Most useful
+[h3] 3-Month Sprint
+[p] ₹699
+[p] A placement-season plan with repeated mocks, voice answers, replay and progress tracking.
+[a] View Sprint
+[h3] Interview in 2-3 Days
+[p] ₹149
+[p] A focused 72-hour prep pack for company-specific mocks, HR drills and last-day revision.
+[a] View Urgent
+[p] Data and privacy first
+[h2] Public policies and plain data promises.
+[p] Students need to know exactly what happens to resumes, recordings and answers before uploading anything sensitive.
+[h3] Privacy Policy
+[p] Students can see how resume text, answers and recordings are used for feedback.
+[h3] Terms of Service
+[p] AI feedback is preparation guidance, not a placement guarantee.
+[h3] Billing terms
+[p] Plan access, refunds and support paths are explained in plain language.
+[h3] Data deletion
+[p] Students can delete resume content, answer history and saved reports.
+[h3] AI processing
+[p] Students can see which AI providers process interview answers.
+[h3] Support
+[p] Use a branded support path such as support@prepsetu.ai.
+[span] PrepSetu
+[p] AI Placement Coach for Indian Engineers
+[p] . Realistic mock interviews with adaptive follow-ups and placement-readiness reports.
+[p] AI feedback is for practice only and does not guarantee placement outcomes.
+[a] Mock Interviews
+[a] Practice Hub
+[a] Company Kits
+[a] Sample Report
+[a] Privacy Policy
+[a] Terms of Service
+[a] Access & Refunds
+[p] PrepSetu
+[p] . All rights reserved.
+[a] support@prepsetu.ai

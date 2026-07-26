@@ -1,0 +1,246 @@
+{
+  "typography": [
+    {
+      "role": "display",
+      "fontFamily": "ui-sans-serif",
+      "fontSize": "72px",
+      "fontWeight": "900",
+      "lineHeight": "72px",
+      "letterSpacing": "normal",
+      "color": "#FFFFFF",
+      "sampleText": "Crack your campus placement interview before the real one."
+    },
+    {
+      "role": "heading",
+      "fontFamily": "ui-sans-serif",
+      "fontSize": "60px",
+      "fontWeight": "900",
+      "lineHeight": "60px",
+      "letterSpacing": "normal",
+      "color": "#020617",
+      "sampleText": "Realistic interviews that adapt to the student."
+    },
+    {
+      "role": "heading-2",
+      "fontFamily": "ui-sans-serif",
+      "fontSize": "48px",
+      "fontWeight": "900",
+      "lineHeight": "48px",
+      "letterSpacing": "normal",
+      "color": "#020617",
+      "sampleText": "Student selects target company, completes interview, receive"
+    },
+    {
+      "role": "heading-3",
+      "fontFamily": "ui-sans-serif",
+      "fontSize": "24px",
+      "fontWeight": "900",
+      "lineHeight": "32px",
+      "letterSpacing": "normal",
+      "color": "#020617",
+      "sampleText": "Configure your mock"
+    },
+    {
+      "role": "heading-3",
+      "fontFamily": "ui-sans-serif",
+      "fontSize": "20px",
+      "fontWeight": "900",
+      "lineHeight": "28px",
+      "letterSpacing": "normal",
+      "color": "#020617",
+      "sampleText": "Structured answer practice"
+    },
+    {
+      "role": "body",
+      "fontFamily": "ui-sans-serif",
+      "fontSize": "18px",
+      "fontWeight": "400",
+      "lineHeight": "32px",
+      "letterSpacing": "normal",
+      "color": "#FFFFFF",
+      "sampleText": "PrepSetu helps BTech freshers practise realistic DSA, CS fun"
+    },
+    {
+      "role": "link",
+      "fontFamily": "ui-sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "letterSpacing": "normal",
+      "color": "#0F172A",
+      "sampleText": "PrepSetu"
+    }
+  ],
+  "spacing": {
+    "observed": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      20,
+      24,
+      28,
+      32,
+      40,
+      80
+    ],
+    "baseUnit": 4
+  },
+  "radius": [
+    "8px"
+  ],
+  "shadows": [
+    {
+      "value": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.1) 0px 18px 60px 0px",
+      "count": 22
+    },
+    {
+      "value": "rgb(255, 255, 255) 0px 0px 0px 0px, rgba(16, 185, 129, 0.15) 0px 0px 0px 2px, rgba(15, 23, 42, 0.1) 0px 18px 60px 0px",
+      "count": 1
+    }
+  ],
+  "buttons": [
+    {
+      "label": "Start Interview",
+      "background": "#059669",
+      "color": "#FFFFFF",
+      "padding": "0px 24px",
+      "borderRadius": "8px",
+      "border": "0px solid rgb(229, 231, 235)",
+      "boxShadow": "none",
+      "fontSize": "14px",
+      "fontWeight": "700",
+      "height": "48px"
+    },
+    {
+      "label": "View Sample Report",
+      "background": "#FFFFFF",
+      "color": "#020617",
+      "padding": "0px 24px",
+      "borderRadius": "8px",
+      "border": "1px solid rgba(255, 255, 255, 0.7)",
+      "boxShadow": "none",
+      "fontSize": "14px",
+      "fontWeight": "700",
+      "height": "48px"
+    },
+    {
+      "label": "Start Interview",
+      "background": "#020617",
+      "color": "#FFFFFF",
+      "padding": "0px 20px",
+      "borderRadius": "8px",
+      "border": "0px solid rgb(229, 231, 235)",
+      "boxShadow": "none",
+      "fontSize": "14px",
+      "fontWeight": "700",
+      "height": "44px"
+    },
+    {
+      "label": "View Sample Report",
+      "background": "#FFFFFF",
+      "color": "#020617",
+      "padding": "0px 20px",
+      "borderRadius": "8px",
+      "border": "0px solid rgb(229, 231, 235)",
+      "boxShadow": "none",
+      "fontSize": "14px",
+      "fontWeight": "700",
+      "height": "44px"
+    }
+  ],
+  "cards": [
+    {
+      "label": "card",
+      "background": "#FFFFFF",
+      "color": "#020617",
+      "padding": "24px",
+      "borderRadius": "8px",
+      "border": "1px solid rgb(226, 232, 240)",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.1) 0px 18px 60px 0px",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "height": "250px"
+    },
+    {
+      "label": "card",
+      "background": "#020617",
+      "color": "#FFFFFF",
+      "padding": "28px",
+      "borderRadius": "8px",
+      "border": "0px solid rgb(229, 231, 235)",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(15, 23, 42, 0.1) 0px 18px 60px 0px",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "height": "524px"
+    }
+  ],
+  "nav": {
+    "label": "navigation",
+    "background": "#FFFFFF",
+    "color": "#0F172A",
+    "padding": "0px",
+    "borderRadius": "0px",
+    "border": "",
+    "boxShadow": "none",
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "height": "65px"
+  },
+  "chips": [
+    {
+      "label": "500+ diagnostic mocks",
+      "background": "#FFFFFF",
+      "color": "#FFFFFF",
+      "padding": "6px 12px",
+      "borderRadius": "9999px",
+      "border": "1px solid rgb(229, 231, 235)",
+      "boxShadow": "none",
+      "fontSize": "12px",
+      "fontWeight": "700",
+      "height": "30px"
+    },
+    {
+      "label": "AI listening",
+      "background": "#6EE7B7",
+      "color": "#D1FAE5",
+      "padding": "4px 12px",
+      "borderRadius": "9999px",
+      "border": "1px solid rgba(110, 231, 183, 0.2)",
+      "boxShadow": "none",
+      "fontSize": "12px",
+      "fontWeight": "900",
+      "height": "26px"
+    },
+    {
+      "label": "Login required",
+      "background": "#FFFBEB",
+      "color": "#92400E",
+      "padding": "4px 12px",
+      "borderRadius": "9999px",
+      "border": "1px solid rgb(253, 230, 138)",
+      "boxShadow": "none",
+      "fontSize": "12px",
+      "fontWeight": "700",
+      "height": "26px"
+    },
+    {
+      "label": "Example result",
+      "background": "#FFFFFF",
+      "color": "#CCFBF1",
+      "padding": "4px 12px",
+      "borderRadius": "9999px",
+      "border": "0px solid rgb(229, 231, 235)",
+      "boxShadow": "none",
+      "fontSize": "12px",
+      "fontWeight": "900",
+      "height": "24px"
+    }
+  ],
+  "statCells": [],
+  "tabs": []
+}

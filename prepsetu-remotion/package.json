@@ -1,0 +1,22 @@
+{
+  "name": "prepsetu-remotion",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.ts --port 3020",
+    "compositions": "remotion compositions src/index.ts",
+    "still": "remotion still src/index.ts PrepSetuRemotionShort out/prepsetu-remotion-still.png --frame=120",
+    "render": "remotion render src/index.ts PrepSetuRemotionShort out/prepsetu-remotion-short.mp4 --codec=h264 --pixel-format=yuv420p"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.484",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.484"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "typescript": "5.7.2"
+  }
+}

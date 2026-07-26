@@ -1,0 +1,7 @@
+.next/
+node_modules/
+test-artifacts/
+data/sessionLogs.json
+tsconfig.tsbuildinfo
+prepsetu-remotion/
+prepsetu-shorts/

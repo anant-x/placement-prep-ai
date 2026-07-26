@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, initial-scale=1">
+    <title>PrepSetu Vertical Short</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #020617;
+        color: #0f172a;
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      #short-root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #020617;
+      }
+
+      .scene {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #ffffff;
+      }
+
+      #scene1 {
+        z-index: 1;
+        background: #020617;
+      }
+
+      #scene2,
+      #scene3,
+      #scene4,
+      #scene5 {
+        opacity: 0;
+      }
+
+      #scene2 {
+        z-index: 2;
+        background: #020617;
+      }
+
+      #scene3 {
+        z-index: 3;
+        background: #ffffff;
+      }
+
+      #scene4 {
+        z-index: 4;
+        background: #f8fafc;
+      }
+
+      #scene5 {
+        z-index: 5;
+        background: #ffffff;
+      }
+
+      .scene-content {
+        position: relative;
+        z-index: 5;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+        padding: 108px 76px 92px;
+        gap: 30px;
+        box-sizing: border-box;
+      }
+
+      .scene-dark {
+        color: #ffffff;
+      }
+
+      .hero-photo {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 58% center;
+        opacity: 0.72;
+      }
+
+      .hero-shade {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 24% 32%, rgba(2, 6, 23, 0.98) 0%, rgba(2, 6, 23, 0.88) 37%, rgba(2, 6, 23, 0.54) 70%, rgba(2, 6, 23, 0.22) 100%);
+      }
+
+      .glow {
+        position: absolute;
+        width: 560px;
+        height: 560px;
+        border-radius: 999px;
+        background: radial-gradient(circle, rgba(52, 211, 153, 0.28) 0%, rgba(52, 211, 153, 0.10) 38%, rgba(52, 211, 153, 0) 72%);
+        filter: blur(4px);
+      }
+
+      .glow-a {
+        top: 220px;
+        left: -220px;
+      }
+
+      .glow-b {
+        right: -250px;
+        bottom: 210px;
+        background: radial-gradient(circle, rgba(252, 211, 77, 0.23) 0%, rgba(252, 211, 77, 0.08) 38%, rgba(252, 211, 77, 0) 72%);
+      }
+
+      .brand-row {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .brand-mark {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 74px;
+        height: 74px;
+        flex: 0 0 auto;
+        border-radius: 16px;
+        background: #020617;
+        box-shadow: 0 18px 60px rgba(15, 23, 42, 0.18);
+      }
+
+      .brand-mark.light {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+      }
+
+      .brand-mark img {
+        width: 42px;
+        height: 42px;
+        filter: invert(1);
+      }
+
+      .brand-mark.light img {
+        filter: none;
+      }
+
+      .bars {
+        position: absolute;
+        right: 9px;
+        bottom: 8px;
+        display: flex;
+        align-items: end;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 7px;
+        background: #020617;
+      }
+
+      .bar {
+        width: 7px;
+        border-radius: 999px;
+        background: #34d399;
+        transform-origin: bottom center;
+      }
+
+      .bar:nth-child(1) {
+        height: 10px;
+      }
+
+      .bar:nth-child(2) {
+        height: 18px;
+      }
+
+      .bar:nth-child(3) {
+        height: 27px;
+      }
+
+      .bar:nth-child(4) {
+        height: 38px;
+      }
+
+      .brand-name {
+        font-size: 39px;
+        font-weight: 900;
+        letter-spacing: 0;
+      }
+
+      .kicker {
+        display: inline-flex;
+        width: max-content;
+        align-items: center;
+        gap: 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(153, 246, 228, 0.36);
+        background: rgba(153, 246, 228, 0.11);
+        padding: 12px 18px;
+        color: #99f6e4;
+        font-size: 20px;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .headline {
+        max-width: 900px;
+        margin: 0;
+        font-size: 104px;
+        line-height: 0.94;
+        font-weight: 900;
+        letter-spacing: 0;
+      }
+
+      .subcopy {
+        max-width: 830px;
+        margin: 0;
+        color: rgba(255, 255, 255, 0.84);
+        font-size: 31px;
+        line-height: 1.46;
+        font-weight: 700;
+      }
+
+      .light-copy {
+        color: #475569;
+      }
+
+      .chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        min-height: 48px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        background: rgba(255, 255, 255, 0.10);
+        padding: 12px 18px;
+        color: rgba(255, 255, 255, 0.88);
+        font-size: 20px;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+
+      .button-row {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+      }
+
+      .button {
+        display: inline-flex;
+        height: 68px;
+        min-width: 220px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        border: 1px solid transparent;
+        padding: 0 26px;
+        font-size: 22px;
+        font-weight: 900;
+      }
+
+      .button.primary {
+        background: #059669;
+        color: #ffffff;
+        box-shadow: 0 24px 70px rgba(5, 150, 105, 0.30);
+      }
+
+      .button.secondary {
+        background: #ffffff;
+        color: #0f172a;
+        border-color: #e2e8f0;
+      }
+
+      .hero-proof-card {
+        margin-top: auto;
+        display: grid;
+        grid-template-columns: 160px 1fr;
+        gap: 20px;
+        max-width: 690px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 18px;
+        background: rgba(2, 6, 23, 0.72);
+        padding: 22px;
+        color: #ffffff;
+        box-shadow: 0 26px 80px rgba(2, 6, 23, 0.46);
+      }
+
+      .mini-score {
+        display: grid;
+        place-items: center;
+        width: 144px;
+        height: 144px;
+        border-radius: 999px;
+        background: conic-gradient(#34d399 0deg 260deg, rgba(255, 255, 255, 0.16) 260deg 360deg);
+      }
+
+      .mini-score-inner {
+        display: grid;
+        place-items: center;
+        width: 104px;
+        height: 104px;
+        border-radius: 999px;
+        background: #020617;
+        font-size: 35px;
+        font-weight: 900;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .proof-title {
+        margin: 0;
+        color: #99f6e4;
+        font-size: 20px;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .proof-text {
+        margin: 8px 0 0;
+        color: rgba(255, 255, 255, 0.74);
+        font-size: 23px;
+        line-height: 1.36;
+        font-weight: 700;
+      }
+
+      .section-label {
+        color: #047857;
+        font-size: 20px;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .light-headline {
+        margin: 0;
+        color: #020617;
+        font-size: 82px;
+        line-height: 0.96;
+        font-weight: 900;
+      }
+
+      .mock-shell {
+        overflow: hidden;
+        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        background: #020617;
+        box-shadow: 0 30px 80px rgba(2, 6, 23, 0.30);
+      }
+
+      .window-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 72px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+        background: rgba(255, 255, 255, 0.04);
+        padding: 0 24px;
+      }
+
+      .dots {
+        display: flex;
+        gap: 10px;
+      }
+
+      .dot {
+        width: 14px;
+        height: 14px;
+        border-radius: 999px;
+      }
+
+      .dot.red {
+        background: #f87171;
+      }
+
+      .dot.amber {
+        background: #fbbf24;
+      }
+
+      .dot.green {
+        background: #34d399;
+      }
+
+      .live-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(52, 211, 153, 0.30);
+        background: rgba(52, 211, 153, 0.12);
+        padding: 9px 14px;
+        color: #d1fae5;
+        font-size: 17px;
+        font-weight: 900;
+      }
+
+      .mock-grid {
+        display: grid;
+        grid-template-columns: 1.25fr 0.75fr;
+      }
+
+      .chat-col {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        padding: 28px;
+      }
+
+      .chat {
+        border-radius: 12px;
+        padding: 20px;
+        font-size: 22px;
+        line-height: 1.38;
+        font-weight: 700;
+      }
+
+      .chat.ai {
+        margin-right: 50px;
+        background: rgba(255, 255, 255, 0.08);
+        color: rgba(255, 255, 255, 0.83);
+      }
+
+      .chat.you {
+        margin-left: 44px;
+        border: 1px solid rgba(52, 211, 153, 0.30);
+        background: rgba(52, 211, 153, 0.12);
+        color: #ecfdf5;
+      }
+
+      .chat.system {
+        border: 1px solid rgba(252, 211, 77, 0.34);
+        background: rgba(252, 211, 77, 0.12);
+        color: #fffbeb;
+      }
+
+      .speaker {
+        display: block;
+        margin-bottom: 8px;
+        color: #99f6e4;
+        font-size: 15px;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .metrics-col {
+        display: grid;
+        gap: 16px;
+        border-left: 1px solid rgba(255, 255, 255, 0.10);
+        background: rgba(255, 255, 255, 0.03);
+        padding: 28px;
+      }
+
+      .metric-card {
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.10);
+        background: rgba(255, 255, 255, 0.05);
+        padding: 18px;
+      }
+
+      .metric-value {
+        margin: 0;
+        color: #ffffff;
+        font-size: 34px;
+        font-weight: 900;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .metric-label {
+        margin: 5px 0 0;
+        color: rgba(255, 255, 255, 0.52);
+        font-size: 15px;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .signal-box {
+        grid-column: 1 / -1;
+        border-radius: 13px;
+        border: 1px solid rgba(52, 211, 153, 0.28);
+        background: rgba(52, 211, 153, 0.11);
+        padding: 20px;
+      }
+
+      .track {
+        overflow: hidden;
+        height: 13px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      .fill {
+        display: block;
+        height: 100%;
+        width: 0%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #10b981, #fcd34d);
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .feature-tile {
+        min-height: 172px;
+        border-radius: 14px;
+        border: 1px solid #e2e8f0;
+        background: #ffffff;
+        padding: 22px;
+        box-shadow: 0 18px 60px rgba(15, 23, 42, 0.10);
+      }
+
+      .feature-icon {
+        display: grid;
+        place-items: center;
+        width: 50px;
+        height: 50px;
+        border-radius: 11px;
+        background: #ecfdf5;
+      }
+
+      .feature-icon img {
+        width: 29px;
+        height: 29px;
+      }
+
+      .feature-tile h3 {
+        margin: 18px 0 8px;
+        color: #020617;
+        font-size: 23px;
+        line-height: 1.1;
+        font-weight: 900;
+      }
+
+      .feature-tile p {
+        margin: 0;
+        color: #475569;
+        font-size: 18px;
+        line-height: 1.36;
+        font-weight: 700;
+      }
+
+      .report-layout {
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 28px;
+        margin-top: 16px;
+      }
+
+      .report-card {
+        min-height: 640px;
+        border-radius: 18px;
+        background: #020617;
+        padding: 32px;
+        color: #ffffff;
+        box-shadow: 0 28px 80px rgba(2, 6, 23, 0.24);
+      }
+
+      .big-ring {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 330px;
+        height: 330px;
+        margin: 42px auto 34px;
+        border-radius: 999px;
+        background: conic-gradient(#34d399 0deg 0deg, rgba(255, 255, 255, 0.13) 0deg 360deg);
+      }
+
+      .big-ring::after {
+        position: absolute;
+        inset: 34px;
+        content: "";
+        border-radius: 999px;
+        border: 5px solid rgba(252, 211, 77, 0.50);
+        border-left-color: rgba(252, 211, 77, 0);
+        border-bottom-color: rgba(252, 211, 77, 0);
+      }
+
+      .big-ring-inner {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        place-items: center;
+        width: 224px;
+        height: 224px;
+        border-radius: 999px;
+        background: #020617;
+        text-align: center;
+      }
+
+      .ring-label {
+        color: rgba(255, 255, 255, 0.58);
+        font-size: 16px;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .ring-number {
+        color: #ffffff;
+        font-size: 82px;
+        line-height: 0.9;
+        font-weight: 900;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .ring-small {
+        color: rgba(255, 255, 255, 0.58);
+        font-size: 19px;
+        font-weight: 800;
+      }
+
+      .report-note {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.76);
+        font-size: 23px;
+        line-height: 1.42;
+        font-weight: 700;
+      }
+
+      .score-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 17px;
+        border-radius: 18px;
+        border: 1px solid #e2e8f0;
+        background: #ffffff;
+        padding: 28px;
+        box-shadow: 0 18px 60px rgba(15, 23, 42, 0.10);
+      }
+
+      .score-row {
+        display: grid;
+        grid-template-columns: 210px 1fr 54px;
+        gap: 14px;
+        align-items: center;
+      }
+
+      .score-row span {
+        color: #334155;
+        font-size: 18px;
+        font-weight: 800;
+      }
+
+      .score-row strong {
+        color: #020617;
+        font-size: 20px;
+        font-weight: 900;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .score-track {
+        overflow: hidden;
+        height: 12px;
+        border-radius: 999px;
+        background: #e2e8f0;
+      }
+
+      .score-fill {
+        display: block;
+        width: 0%;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #10b981, #fcd34d);
+      }
+
+      .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+
+      .dash-card {
+        min-height: 202px;
+        border-radius: 16px;
+        border: 1px solid #e2e8f0;
+        background: #ffffff;
+        padding: 24px;
+        box-shadow: 0 18px 60px rgba(15, 23, 42, 0.08);
+      }
+
+      .dash-label {
+        margin: 0;
+        color: #047857;
+        font-size: 17px;
+        font-weight: 900;
+      }
+
+      .dash-value {
+        margin: 10px 0 8px;
+        color: #020617;
+        font-size: 40px;
+        line-height: 0.98;
+        font-weight: 900;
+      }
+
+      .dash-detail {
+        margin: 0;
+        color: #475569;
+        font-size: 19px;
+        line-height: 1.32;
+        font-weight: 700;
+      }
+
+      .practice-panel {
+        margin-top: auto;
+        display: grid;
+        gap: 16px;
+        border-radius: 18px;
+        border: 1px solid #e2e8f0;
+        background: #ffffff;
+        padding: 24px;
+        box-shadow: 0 18px 60px rgba(15, 23, 42, 0.08);
+      }
+
+      .practice-row {
+        display: grid;
+        grid-template-columns: 150px 1fr 54px;
+        gap: 14px;
+        align-items: center;
+      }
+
+      .practice-row span {
+        color: #334155;
+        font-size: 18px;
+        font-weight: 900;
+      }
+
+      .cta-wrap {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        justify-content: center;
+        gap: 36px;
+      }
+
+      .cta-headline {
+        margin: 0;
+        color: #020617;
+        font-size: 96px;
+        line-height: 0.95;
+        font-weight: 900;
+      }
+
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      .price-card {
+        min-height: 188px;
+        border-radius: 16px;
+        border: 1px solid #e2e8f0;
+        background: #ffffff;
+        padding: 22px;
+        box-shadow: 0 18px 60px rgba(15, 23, 42, 0.10);
+      }
+
+      .price-card.featured {
+        border-color: #10b981;
+        box-shadow: 0 18px 60px rgba(16, 185, 129, 0.20);
+      }
+
+      .price-name {
+        margin: 0;
+        color: #475569;
+        font-size: 18px;
+        font-weight: 900;
+      }
+
+      .price-value {
+        margin: 12px 0 6px;
+        color: #020617;
+        font-size: 44px;
+        line-height: 1;
+        font-weight: 900;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .price-detail {
+        margin: 0;
+        color: #475569;
+        font-size: 17px;
+        line-height: 1.28;
+        font-weight: 700;
+      }
+
+      .end-veil {
+        position: absolute;
+        inset: 0;
+        z-index: 20;
+        background: #020617;
+        opacity: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-8rh2" id="short-root" data-composition-id="prepsetu-vertical-short" data-width="1080" data-height="1920" data-start="0" data-duration="18.5">
+      <section data-hf-id="hf-fa7a" id="scene1" class="scene scene-dark">
+        <img data-hf-id="hf-bfsr" class="hero-photo s1-photo" src="capture/assets/prepsetu-hero.png" alt="" data-layout-allow-overflow="">
+        <div data-hf-id="hf-klp9" class="hero-shade" data-layout-ignore=""></div>
+        <div data-hf-id="hf-cuaj" class="glow glow-a s1-glow" data-layout-ignore=""></div>
+        <div data-hf-id="hf-98m0" class="glow glow-b s1-glow" data-layout-ignore=""></div>
+        <div data-hf-id="hf-cn5c" class="scene-content">
+          <div data-hf-id="hf-5xyk" class="brand-row s1-brand">
+            <span data-hf-id="hf-lcsu" class="brand-mark">
+              <img data-hf-id="hf-fma8" src="capture/assets/svgs/logo-3b1348a1.svg" alt="">
+              <span data-hf-id="hf-41uz" class="bars">
+                <span data-hf-id="hf-flu0" class="bar"></span>
+                <span data-hf-id="hf-78ow" class="bar"></span>
+                <span data-hf-id="hf-61rt" class="bar"></span>
+                <span data-hf-id="hf-6g2u" class="bar"></span>
+              </span>
+            </span>
+            <span data-hf-id="hf-zbgw" class="brand-name">PrepSetu</span>
+          </div>
+          <div data-hf-id="hf-h984" class="kicker s1-kicker">Built for Indian campus placements</div>
+          <h1 data-hf-id="hf-n2z1" class="headline s1-title">Campus interview before the real one.</h1>
+          <p data-hf-id="hf-c524" class="subcopy s1-subcopy">
+            Practice DSA, CS fundamentals, project and HR rounds with adaptive follow-ups.
+          </p>
+          <div data-hf-id="hf-ho2p" class="chip-row s1-chip-row">
+            <span data-hf-id="hf-izxs" class="chip s1-chip">500+ diagnostic mocks</span>
+            <span data-hf-id="hf-xq92" class="chip s1-chip">Question-level scoring</span>
+            <span data-hf-id="hf-ft91" class="chip s1-chip">7-day improvement plan</span>
+          </div>
+          <div data-hf-id="hf-sy63" class="button-row s1-actions">
+            <span data-hf-id="hf-bw4u" class="button primary">Start Interview</span>
+            <span data-hf-id="hf-6loi" class="button secondary">View Sample Report</span>
+          </div>
+          <div data-hf-id="hf-ylzt" class="hero-proof-card s1-proof">
+            <div data-hf-id="hf-py5o" class="mini-score">
+              <div data-hf-id="hf-ca4e" class="mini-score-inner">72</div>
+            </div>
+            <div data-hf-id="hf-yeow">
+              <p data-hf-id="hf-zwp5" class="proof-title">Placement readiness</p>
+              <p data-hf-id="hf-x82v" class="proof-text">Each mock turns real answers into scores, follow-ups, and the next practice direction.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section data-hf-id="hf-bc39" id="scene2" class="scene scene-dark">
+        <div data-hf-id="hf-pi7q" class="glow glow-a s2-glow" data-layout-ignore=""></div>
+        <div data-hf-id="hf-o0eg" class="scene-content">
+          <span data-hf-id="hf-a658" class="section-label s2-label" style="color: #99f6e4;">Live mock interview</span>
+          <h2 data-hf-id="hf-g8m0" class="headline s2-title" style="font-size: 86px;">Answer. Follow-up. Improve.</h2>
+          <div data-hf-id="hf-9mb7" class="mock-shell s2-shell">
+            <div data-hf-id="hf-owsu" class="window-top">
+              <div data-hf-id="hf-zx1w" class="dots">
+                <span data-hf-id="hf-8bbb" class="dot red"></span>
+                <span data-hf-id="hf-y5ar" class="dot amber"></span>
+                <span data-hf-id="hf-d96z" class="dot green"></span>
+              </div>
+              <div data-hf-id="hf-xt9v" class="live-badge">
+                <img data-hf-id="hf-8uqz" src="capture/assets/svgs/svg-9ecc76e1.svg" alt="" style="width: 22px; height: 22px; filter: invert(1);">
+                AI listening
+              </div>
+            </div>
+            <div data-hf-id="hf-jyfb" class="mock-grid">
+              <div data-hf-id="hf-vgqv" class="chat-col">
+                <div data-hf-id="hf-p86n" class="chat ai s2-chat">
+                  <span data-hf-id="hf-pcum" class="speaker">AI Interviewer</span>
+                  Explain the difference between process and thread in operating systems.
+                </div>
+                <div data-hf-id="hf-yv6k" class="chat you s2-chat">
+                  <span data-hf-id="hf-mckf" class="speaker">You</span>
+                  A process has its own memory. Threads share memory and are lighter to create.
+                </div>
+                <div data-hf-id="hf-ilje" class="chat system s2-chat">
+                  Good start. What problem can happen when multiple threads access shared data?
+                </div>
+              </div>
+              <div data-hf-id="hf-gqg1" class="metrics-col s2-metrics">
+                <div data-hf-id="hf-swxr" class="metric-card">
+                  <p data-hf-id="hf-ifm9" class="metric-value">08:42</p>
+                  <p data-hf-id="hf-fe13" class="metric-label">Timer</p>
+                </div>
+                <div data-hf-id="hf-djun" class="metric-card">
+                  <p data-hf-id="hf-x40f" class="metric-value">2/5</p>
+                  <p data-hf-id="hf-dsva" class="metric-label">Question</p>
+                </div>
+                <div data-hf-id="hf-p71g" class="signal-box">
+                  <p data-hf-id="hf-btdz" class="metric-label" style="color: #d1fae5;">Live readiness signal</p>
+                  <div data-hf-id="hf-mbq1" class="track" style="margin-top: 14px;"><span data-hf-id="hf-9802" class="fill s2-live-fill"></span></div>
+                  <p data-hf-id="hf-etm9" class="proof-text" style="font-size: 19px;">Add synchronization terms and an example to improve depth.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div data-hf-id="hf-tjqf" class="feature-grid">
+            <article data-hf-id="hf-k4ak" class="feature-tile s2-feature">
+              <span data-hf-id="hf-9fu5" class="feature-icon"><img data-hf-id="hf-c5jd" src="capture/assets/svgs/svg-f27067dc.svg" alt=""></span>
+              <h3 data-hf-id="hf-t4n4">Structured practice</h3>
+              <p data-hf-id="hf-f8l1">Timers, prompts, and feedback tied to the actual response.</p>
+            </article>
+            <article data-hf-id="hf-2tro" class="feature-tile s2-feature">
+              <span data-hf-id="hf-ou1t" class="feature-icon"><img data-hf-id="hf-gvpi" src="capture/assets/svgs/svg-e5d8f233.svg" alt=""></span>
+              <h3 data-hf-id="hf-y85v">Real mode</h3>
+              <p data-hf-id="hf-vrrr">Hide hints, limit time, and release feedback at completion.</p>
+            </article>
+            <article data-hf-id="hf-1mul" class="feature-tile s2-feature">
+              <span data-hf-id="hf-q0yw" class="feature-icon"><img data-hf-id="hf-sbc6" src="capture/assets/svgs/svg-686b4402.svg" alt=""></span>
+              <h3 data-hf-id="hf-ert2">Readiness engine</h3>
+              <p data-hf-id="hf-em8r">Track DBMS, OS, DSA, projects, HR, and communication.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section data-hf-id="hf-uqcl" id="scene3" class="scene">
+        <div data-hf-id="hf-mthd" class="scene-content">
+          <span data-hf-id="hf-6qaq" class="section-label s3-label">Sample report</span>
+          <h2 data-hf-id="hf-ocmv" class="light-headline s3-title">Know what to practise next.</h2>
+          <p data-hf-id="hf-1vhn" class="subcopy light-copy s3-copy">
+            Every score explains what was correct, what was missing, and what to retry.
+          </p>
+          <div data-hf-id="hf-c9bx" class="report-layout">
+            <article data-hf-id="hf-mlsi" class="report-card s3-ring-card">
+              <div data-hf-id="hf-1l90" class="brand-row">
+                <span data-hf-id="hf-vok2" class="brand-mark">
+                  <span data-hf-id="hf-kl5d" class="brand-name" style="font-size: 28px; color: #ffffff;">P</span>
+                  <span data-hf-id="hf-87yj" class="bars">
+                    <span data-hf-id="hf-595r" class="bar"></span>
+                    <span data-hf-id="hf-5ngs" class="bar"></span>
+                    <span data-hf-id="hf-4gjp" class="bar"></span>
+                    <span data-hf-id="hf-4uuq" class="bar"></span>
+                  </span>
+                </span>
+                <span data-hf-id="hf-zrg3" class="proof-title">Example result</span>
+              </div>
+              <div data-hf-id="hf-873k" class="big-ring s3-ring">
+                <div data-hf-id="hf-oh62" class="big-ring-inner">
+                  <span data-hf-id="hf-n9tt" class="ring-label">Placement readiness</span>
+                  <span data-hf-id="hf-avud" id="readiness-number" class="ring-number">0</span>
+                  <span data-hf-id="hf-6uu7" class="ring-small">out of 100</span>
+                </div>
+              </div>
+              <p data-hf-id="hf-sarp" class="report-note">Ready for service-based technical rounds. DBMS depth and DSA optimisation need work for product-based rounds.</p>
+            </article>
+            <div data-hf-id="hf-r5sj" class="score-stack s3-score-stack">
+              <div data-hf-id="hf-75kc" class="brand-row">
+                <span data-hf-id="hf-pmnv" class="feature-icon"><img data-hf-id="hf-k1ws" src="capture/assets/svgs/svg-1bf51e37.svg" alt=""></span>
+                <span data-hf-id="hf-cdwt" class="section-label">Question-level evidence</span>
+              </div>
+              <div data-hf-id="hf-8g3w" class="score-row s3-score"><span data-hf-id="hf-wo75">Technical accuracy</span><div data-hf-id="hf-7tws" class="score-track"><i data-hf-id="hf-leb7" class="score-fill" data-width="78"></i></div><strong data-hf-id="hf-9kj1">78</strong></div>
+              <div data-hf-id="hf-wejo" class="score-row s3-score"><span data-hf-id="hf-5xty">Conceptual depth</span><div data-hf-id="hf-ort0" class="score-track"><i data-hf-id="hf-vc10" class="score-fill" data-width="64"></i></div><strong data-hf-id="hf-sfr4">64</strong></div>
+              <div data-hf-id="hf-v7ml" class="score-row s3-score"><span data-hf-id="hf-17fb">Communication</span><div data-hf-id="hf-nkvx" class="score-track"><i data-hf-id="hf-f53z" class="score-fill" data-width="74"></i></div><strong data-hf-id="hf-ec7d">74</strong></div>
+              <div data-hf-id="hf-vlxm" class="score-row s3-score"><span data-hf-id="hf-c1v9">Confidence</span><div data-hf-id="hf-nz6y" class="score-track"><i data-hf-id="hf-2cw1" class="score-fill" data-width="69"></i></div><strong data-hf-id="hf-n9rr">69</strong></div>
+              <div data-hf-id="hf-xlgr" class="score-row s3-score"><span data-hf-id="hf-o259">Problem-solving</span><div data-hf-id="hf-pyq3" class="score-track"><i data-hf-id="hf-nszu" class="score-fill" data-width="71"></i></div><strong data-hf-id="hf-d5aa">71</strong></div>
+              <div data-hf-id="hf-xzrs" class="score-row s3-score"><span data-hf-id="hf-i5cf">Follow-ups</span><div data-hf-id="hf-qd14" class="score-track"><i data-hf-id="hf-01su" class="score-fill" data-width="66"></i></div><strong data-hf-id="hf-rn52">66</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section data-hf-id="hf-di2a" id="scene4" class="scene">
+        <div data-hf-id="hf-n7se" class="scene-content">
+          <span data-hf-id="hf-42h5" class="section-label s4-label">Personalised preparation dashboard</span>
+          <h2 data-hf-id="hf-gm9i" class="light-headline s4-title">One next action after every mock.</h2>
+          <div data-hf-id="hf-mrlh" class="dashboard-grid">
+            <article data-hf-id="hf-m81o" class="dash-card s4-card">
+              <p data-hf-id="hf-myx6" class="dash-label">First readiness score</p>
+              <p data-hf-id="hf-z61a" class="dash-value">After 1 mock</p>
+              <p data-hf-id="hf-3ht0" class="dash-detail">Generated from a completed interview, not a static quiz.</p>
+            </article>
+            <article data-hf-id="hf-23lg" class="dash-card s4-card">
+              <p data-hf-id="hf-n4tp" class="dash-label">Interview history</p>
+              <p data-hf-id="hf-f5au" class="dash-value">Attempt-by-attempt</p>
+              <p data-hf-id="hf-54sd" class="dash-detail">Retry comparisons show whether answers are improving.</p>
+            </article>
+            <article data-hf-id="hf-0wod" class="dash-card s4-card">
+              <p data-hf-id="hf-g5a6" class="dash-label">Weak topics</p>
+              <p data-hf-id="hf-epbh" class="dash-value">From missed evidence</p>
+              <p data-hf-id="hf-fmj4" class="dash-detail">Built from gaps, examples, and follow-up handling.</p>
+            </article>
+            <article data-hf-id="hf-o51q" class="dash-card s4-card s4-action-card" style="border-color: #fcd34d; background: #fffbeb;">
+              <p data-hf-id="hf-fr4b" class="dash-label" style="color: #92400e;">Recommended task</p>
+              <p data-hf-id="hf-9u0k" class="dash-value">One next action</p>
+              <p data-hf-id="hf-31cu" class="dash-detail">Picked from the highest-impact gap after scoring.</p>
+            </article>
+          </div>
+          <div data-hf-id="hf-it2v" class="practice-panel s4-practice">
+            <span data-hf-id="hf-qosj" class="section-label">Example dashboard</span>
+            <div data-hf-id="hf-tuw0" class="practice-row"><span data-hf-id="hf-cmzb">DBMS</span><div data-hf-id="hf-p641" class="score-track"><i data-hf-id="hf-dzpv" class="score-fill" data-width="78"></i></div><strong data-hf-id="hf-ljfc">78%</strong></div>
+            <div data-hf-id="hf-ofq0" class="practice-row"><span data-hf-id="hf-c32a">Operating Systems</span><div data-hf-id="hf-pkf2" class="score-track"><i data-hf-id="hf-axah" class="score-fill" data-width="61"></i></div><strong data-hf-id="hf-gq8e">61%</strong></div>
+            <div data-hf-id="hf-n8sx" class="practice-row"><span data-hf-id="hf-flrq">Networks</span><div data-hf-id="hf-rjy7" class="score-track"><i data-hf-id="hf-0dn9" class="score-fill" data-width="54"></i></div><strong data-hf-id="hf-rbdm">54%</strong></div>
+            <div data-hf-id="hf-nn3y" class="practice-row"><span data-hf-id="hf-7hj1">OOP</span><div data-hf-id="hf-ry98" class="score-track"><i data-hf-id="hf-p13d" class="score-fill" data-width="83"></i></div><strong data-hf-id="hf-fytq">83%</strong></div>
+            <div data-hf-id="hf-mg6v" class="practice-row"><span data-hf-id="hf-3lnf">HR</span><div data-hf-id="hf-1qn0" class="score-track"><i data-hf-id="hf-gt79" class="score-fill" data-width="69"></i></div><strong data-hf-id="hf-eiqe">69%</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section data-hf-id="hf-hg6b" id="scene5" class="scene">
+        <div data-hf-id="hf-blgj" class="scene-content final-fade">
+          <div data-hf-id="hf-oreo" class="brand-row s5-brand">
+            <span data-hf-id="hf-enj2" class="brand-mark light">
+              <img data-hf-id="hf-9o8g" src="capture/assets/svgs/logo-3b1348a1.svg#closing" alt="">
+              <span data-hf-id="hf-7tni" class="bars">
+                <span data-hf-id="hf-3nxn" class="bar"></span>
+                <span data-hf-id="hf-428o" class="bar"></span>
+                <span data-hf-id="hf-nyz4" class="bar"></span>
+                <span data-hf-id="hf-nko3" class="bar"></span>
+              </span>
+            </span>
+            <span data-hf-id="hf-ytgo" class="brand-name">PrepSetu</span>
+          </div>
+          <div data-hf-id="hf-466v" class="cta-wrap">
+            <span data-hf-id="hf-qld9" class="section-label s5-label">AI placement coach for Indian engineers</span>
+            <h2 data-hf-id="hf-yiz6" class="cta-headline s5-title">Start your mock before the real one.</h2>
+            <p data-hf-id="hf-s6sz" class="subcopy light-copy s5-copy">
+              Realistic mocks, adaptive follow-ups, readiness reports, and one clear next practice task.
+            </p>
+            <div data-hf-id="hf-15j3" class="button-row s5-actions">
+              <span data-hf-id="hf-sn76" class="button primary">Start Interview</span>
+              <span data-hf-id="hf-4crq" class="button secondary">View Sample Report</span>
+            </div>
+            <div data-hf-id="hf-l83b" class="pricing-grid">
+              <article data-hf-id="hf-gjtx" class="price-card s5-price">
+                <p data-hf-id="hf-llcp" class="price-name">Interview in 2-3 Days</p>
+                <p data-hf-id="hf-4s2h" class="price-value">Rs 149</p>
+                <p data-hf-id="hf-8g93" class="price-detail">Focused 72-hour prep pack.</p>
+              </article>
+              <article data-hf-id="hf-prt1" class="price-card featured s5-price">
+                <p data-hf-id="hf-9a6o" class="price-name">3-Month Sprint</p>
+                <p data-hf-id="hf-coxp" class="price-value">Rs 699</p>
+                <p data-hf-id="hf-thds" class="price-detail">Placement-season practice loop.</p>
+              </article>
+              <article data-hf-id="hf-sse1" class="price-card s5-price">
+                <p data-hf-id="hf-6in0" class="price-name">Monthly Practice</p>
+                <p data-hf-id="hf-x5ah" class="price-value">Rs 299</p>
+                <p data-hf-id="hf-tt4x" class="price-detail">Eight mocks per month.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+        <div data-hf-id="hf-eqi0" class="end-veil"></div>
+      </section>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+
+      function enter(selector, fromVars, toVars, at) {
+        tl.fromTo(selector, fromVars, toVars, at);
+      }
+
+      function growBars(selector, startTime) {
+        tl.fromTo(selector, { scaleY: 0.25, opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.32, stagger: 0.06, ease: "back.out(1.8)" }, startTime);
+      }
+
+      function growScoreFills(selector, startTime) {
+        document.querySelectorAll(selector).forEach(function (fill, index) {
+          var targetWidth = fill.getAttribute("data-width") + "%";
+          tl.fromTo(fill, { width: "0%" }, { width: targetWidth, duration: 0.68, ease: "power2.out" }, startTime + index * 0.12);
+        });
+      }
+
+      enter(".s1-photo", { opacity: 0.25, scale: 1.08 }, { opacity: 0.72, scale: 1.02, duration: 4.0, ease: "power1.out" }, 0.1);
+      enter(".s1-brand", { y: -34, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.18);
+      growBars("#scene1 .bar", 0.28);
+      enter(".s1-kicker", { x: -42, opacity: 0 }, { x: 0, opacity: 1, duration: 0.42, ease: "power2.out" }, 0.42);
+      enter(".s1-title", { y: 66, opacity: 0 }, { y: 0, opacity: 1, duration: 0.66, ease: "expo.out" }, 0.58);
+      enter(".s1-subcopy", { x: 34, opacity: 0 }, { x: 0, opacity: 1, duration: 0.54, ease: "power1.out" }, 0.9);
+      enter(".s1-chip", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.38, stagger: 0.09, ease: "back.out(1.5)" }, 1.16);
+      enter(".s1-actions", { scale: 0.94, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.44, ease: "power2.out" }, 1.56);
+      enter(".s1-proof", { y: 80, rotation: -2, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 2.08);
+      tl.to(".s1-glow", { scale: 1.08, opacity: 0.75, duration: 1.1, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0.4);
+
+      tl.to("#scene1", { scale: 2.25, opacity: 0, filter: "blur(8px)", duration: 0.45, ease: "power3.in" }, 3.75);
+      tl.set("#scene1", { visibility: "hidden" }, 4.2);
+      tl.fromTo("#scene2", { scale: 0.52, opacity: 0, filter: "blur(8px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "power3.out" }, 3.93);
+
+      enter(".s2-label", { x: -46, opacity: 0 }, { x: 0, opacity: 1, duration: 0.38, ease: "power4.out" }, 4.28);
+      enter(".s2-title", { y: 58, opacity: 0 }, { y: 0, opacity: 1, duration: 0.58, ease: "expo.out" }, 4.42);
+      enter(".s2-shell", { y: 78, opacity: 0 }, { y: 0, opacity: 1, duration: 0.58, ease: "power3.out" }, 4.82);
+      enter(".s2-chat", { x: -36, opacity: 0 }, { x: 0, opacity: 1, duration: 0.38, stagger: 0.18, ease: "power2.out" }, 5.15);
+      enter(".s2-metrics", { x: 38, opacity: 0 }, { x: 0, opacity: 1, duration: 0.48, ease: "power1.out" }, 5.38);
+      enter(".s2-feature", { y: 44, opacity: 0 }, { y: 0, opacity: 1, duration: 0.46, stagger: 0.1, ease: "back.out(1.35)" }, 5.82);
+      tl.to(".s2-live-fill", { width: "72%", duration: 0.85, ease: "power2.out" }, 5.68);
+      tl.to(".s2-glow", { scale: 1.12, opacity: 0.7, duration: 1.0, yoyo: true, repeat: 3, ease: "sine.inOut" }, 4.6);
+
+      tl.to("#scene2", { y: -1920, duration: 0.5, ease: "power3.inOut" }, 7.55);
+      tl.set("#scene2", { visibility: "hidden" }, 8.05);
+      tl.fromTo("#scene3", { y: 1920, opacity: 1 }, { y: 0, duration: 0.5, ease: "power3.inOut" }, 7.55);
+
+      enter(".s3-label", { x: -42, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 8.18);
+      enter(".s3-title", { y: 54, opacity: 0 }, { y: 0, opacity: 1, duration: 0.58, ease: "expo.out" }, 8.3);
+      enter(".s3-copy", { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "power1.out" }, 8.62);
+      enter(".s3-ring-card", { x: -70, opacity: 0 }, { x: 0, opacity: 1, duration: 0.58, ease: "power2.out" }, 8.92);
+      enter(".s3-score-stack", { x: 70, opacity: 0 }, { x: 0, opacity: 1, duration: 0.58, ease: "power3.out" }, 9.05);
+      tl.to(".s3-ring", { background: "conic-gradient(#34d399 0deg 260deg, rgba(255, 255, 255, 0.13) 260deg 360deg)", duration: 1.05, ease: "power2.out" }, 9.32);
+      var readiness = { value: 0 };
+      tl.to(readiness, { value: 72, duration: 1.05, ease: "power2.out", onUpdate: function () {
+        document.getElementById("readiness-number").textContent = String(Math.round(readiness.value));
+      } }, 9.32);
+      growScoreFills("#scene3 .score-fill", 9.58);
+      growBars("#scene3 .bar", 9.14);
+
+      tl.to("#scene3", { x: -1080, duration: 0.5, ease: "power3.inOut" }, 11.45);
+      tl.set("#scene3", { visibility: "hidden" }, 11.95);
+      tl.fromTo("#scene4", { x: 1080, opacity: 1 }, { x: 0, duration: 0.5, ease: "power3.inOut" }, 11.45);
+
+      enter(".s4-label", { x: -46, opacity: 0 }, { x: 0, opacity: 1, duration: 0.36, ease: "power4.out" }, 12.04);
+      enter(".s4-title", { y: 52, opacity: 0 }, { y: 0, opacity: 1, duration: 0.58, ease: "expo.out" }, 12.18);
+      enter(".s4-card", { y: 52, opacity: 0 }, { y: 0, opacity: 1, duration: 0.48, stagger: 0.08, ease: "back.out(1.3)" }, 12.62);
+      enter(".s4-practice", { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.58, ease: "power2.out" }, 13.34);
+      growScoreFills("#scene4 .score-fill", 13.62);
+      tl.to(".s4-action-card", { backgroundColor: "#fef3c7", duration: 0.46, yoyo: true, repeat: 3, ease: "sine.inOut" }, 13.24);
+
+      tl.to("#scene4", { filter: "blur(12px)", scale: 1.03, opacity: 0, duration: 0.55, ease: "power2.inOut" }, 14.75);
+      tl.set("#scene4", { visibility: "hidden" }, 15.3);
+      tl.fromTo("#scene5", { filter: "blur(12px)", scale: 0.97, opacity: 0 }, { filter: "blur(0px)", scale: 1, opacity: 1, duration: 0.55, ease: "power2.inOut" }, 14.86);
+
+      enter(".s5-brand", { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.48, ease: "power3.out" }, 15.52);
+      growBars("#scene5 .bar", 15.58);
+      enter(".s5-label", { x: -42, opacity: 0 }, { x: 0, opacity: 1, duration: 0.36, ease: "power4.out" }, 15.78);
+      enter(".s5-title", { y: 62, opacity: 0 }, { y: 0, opacity: 1, duration: 0.62, ease: "expo.out" }, 15.96);
+      enter(".s5-copy", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "power1.out" }, 16.28);
+      enter(".s5-actions", { scale: 0.92, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.42, ease: "back.out(1.35)" }, 16.56);
+      enter(".s5-price", { y: 46, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, stagger: 0.08, ease: "power2.out" }, 16.9);
+      tl.to(".final-fade", { y: -26, opacity: 0, duration: 0.42, ease: "power2.in" }, 18.02);
+      tl.to(".end-veil", { opacity: 1, duration: 0.42, ease: "power1.inOut" }, 18.08);
+
+      window.__timelines["prepsetu-vertical-short"] = tl;
+    </script>
+  </body>
+</html>
