@@ -183,85 +183,85 @@ export async function getReservedInterviewSource(userId: string, sessionId: stri
 }
 
 export async function reserveInterviewAttempt(userId: string, sessionId: string) {
-  const existing = await getReservedInterviewSource(userId, sessionId);
-  if (existing) {
-    return { allowed: true, source: existing } as const;
-  }
-
+  await ensureDatabaseSchema();
   const sql = getSql();
-  const paidRows = (await sql.query(
-    `WITH available AS (
-       SELECT e.id, e.plan_id
-       FROM prepsetu_plan_entitlements e
-       WHERE e.user_id = $2
-         AND e.expires_at > NOW()
-         AND (
-           SELECT COUNT(*) FROM prepsetu_mock_attempts a
-           WHERE a.entitlement_id = e.id
-         ) < CASE e.plan_id
-           WHEN 'monthly' THEN 8
-           WHEN 'quarterly' THEN 30
-           WHEN 'urgent' THEN 3
-           ELSE 0
-         END
-       ORDER BY e.expires_at ASC
-       LIMIT 1
-     )
-     INSERT INTO prepsetu_mock_attempts (
-       session_id, user_id, access_source, entitlement_id
-     )
-     SELECT $1, $2, 'paid', available.id FROM available
-     ON CONFLICT (session_id) DO NOTHING
-     RETURNING access_source`,
-    [sessionId, userId]
-  )) as Array<{ access_source: "paid" }>;
-  if (paidRows[0]) {
-    return { allowed: true, source: "paid" } as const;
-  }
-
-  const institutionRows = (await sql.query(
-    `WITH available AS (
-       SELECT i.id
-       FROM prepsetu_institution_students s
-       JOIN prepsetu_institutions i ON i.id = s.institution_id
-       WHERE s.user_id = $2
-         AND s.status = 'joined'
-         AND i.status = 'active'
-         AND i.access_expires_at > NOW()
-         AND (
-           SELECT COUNT(*) FROM prepsetu_mock_attempts a
-           WHERE a.user_id = $2 AND a.institution_id = i.id
-         ) < i.per_student_mock_limit
-       LIMIT 1
-     )
-     INSERT INTO prepsetu_mock_attempts (
-       session_id, user_id, access_source, institution_id
-     )
-     SELECT $1, $2, 'institution', available.id FROM available
-     ON CONFLICT (session_id) DO NOTHING
-     RETURNING access_source`,
-    [sessionId, userId]
-  )) as Array<{ access_source: "institution" }>;
-  if (institutionRows[0]) {
-    return { allowed: true, source: "institution" } as const;
-  }
-
-  try {
-    const diagnosticRows = (await sql.query(
-      `INSERT INTO prepsetu_mock_attempts (session_id, user_id, access_source)
-       VALUES ($1, $2, 'diagnostic')
-       ON CONFLICT (session_id) DO NOTHING
-       RETURNING access_source`,
-      [sessionId, userId]
-    )) as Array<{ access_source: "diagnostic" }>;
-    if (diagnosticRows[0]) {
-      return { allowed: true, source: "diagnostic" } as const;
-    }
-  } catch (error) {
-    if (!isUniqueViolation(error)) throw error;
-  }
-
-  return { allowed: false, source: null } as const;
+  const [, rows] = await sql.transaction(
+    [
+      // Lock the account first, then count and insert in a separate statement.
+      // READ COMMITTED gives the second statement a fresh snapshot after waiting.
+      sql.query(
+        "SELECT id FROM prepsetu_users WHERE id = $1 FOR NO KEY UPDATE",
+        [userId]
+      ),
+      sql.query(
+        `WITH existing AS (
+           SELECT session_id, user_id, access_source
+           FROM prepsetu_mock_attempts
+           WHERE session_id = $1
+         ), paid AS (
+           SELECT e.id
+           FROM prepsetu_plan_entitlements e
+           WHERE e.user_id = $2
+             AND e.expires_at > statement_timestamp()
+             AND (
+               SELECT COUNT(*) FROM prepsetu_mock_attempts a
+               WHERE a.entitlement_id = e.id
+             ) < CASE e.plan_id
+               WHEN 'monthly' THEN $3::integer
+               WHEN 'quarterly' THEN $4::integer
+               WHEN 'urgent' THEN $5::integer
+               ELSE 0
+             END
+           ORDER BY e.expires_at ASC, e.id ASC
+           LIMIT 1
+         ), institution AS (
+           SELECT i.id
+           FROM prepsetu_institution_students s
+           JOIN prepsetu_institutions i ON i.id = s.institution_id
+           WHERE s.user_id = $2
+             AND s.status = 'joined'
+             AND i.status = 'active'
+             AND i.access_expires_at > statement_timestamp()
+             AND (
+               SELECT COUNT(*) FROM prepsetu_mock_attempts a
+               WHERE a.user_id = $2 AND a.institution_id = i.id
+             ) < i.per_student_mock_limit
+           LIMIT 1
+         ), inserted AS (
+           INSERT INTO prepsetu_mock_attempts (
+             session_id, user_id, access_source, entitlement_id, institution_id
+           )
+           SELECT $1, u.id,
+                  CASE WHEN paid.id IS NOT NULL THEN 'paid'
+                       WHEN institution.id IS NOT NULL THEN 'institution'
+                       ELSE 'diagnostic'
+                  END,
+                  paid.id,
+                  CASE WHEN paid.id IS NULL THEN institution.id END
+           FROM prepsetu_users u
+           LEFT JOIN paid ON TRUE
+           LEFT JOIN institution ON TRUE
+           WHERE u.id = $2 AND NOT EXISTS (SELECT 1 FROM existing)
+           ON CONFLICT DO NOTHING
+           RETURNING access_source
+         )
+         SELECT access_source FROM existing WHERE user_id = $2
+         UNION ALL
+         SELECT access_source FROM inserted`,
+        [
+          sessionId,
+          userId,
+          BILLING_PLANS.monthly.mockLimit,
+          BILLING_PLANS.quarterly.mockLimit,
+          BILLING_PLANS.urgent.mockLimit
+        ]
+      )
+    ],
+    { isolationLevel: "ReadCommitted" }
+  );
+  const source = (rows as Array<{ access_source: "diagnostic" | "paid" | "institution" }>)[0]
+    ?.access_source;
+  return source ? { allowed: true, source } as const : { allowed: false, source: null } as const;
 }
 
 export async function completeInterviewAttempt(userId: string, sessionId: string) {
@@ -276,8 +276,4 @@ export async function completeInterviewAttempt(userId: string, sessionId: string
 
 function maskReference(value: string) {
   return value.length <= 10 ? value : `${value.slice(0, 5)}...${value.slice(-4)}`;
-}
-
-function isUniqueViolation(error: unknown) {
-  return Boolean(error && typeof error === "object" && "code" in error && error.code === "23505");
 }
