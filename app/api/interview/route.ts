@@ -2,7 +2,12 @@ import { NextResponse } from "next/server";
 import { getStudentSession } from "@/lib/auth";
 import { callClaudeJson, parseStrictJson } from "@/lib/claude";
 import { appendSessionLog } from "@/lib/sessionLog";
-import { completeInterviewAttempt, reserveInterviewAttempt } from "@/lib/billingRepository";
+import {
+  completeInterviewAttempt,
+  getReservedInterviewSource,
+  reserveInterviewAttempt
+} from "@/lib/billingRepository";
+import { normalizeInterviewScore } from "@/lib/interviewScore";
 import {
   buildClarificationSystemPrompt,
   buildEvaluationSystemPrompt,
@@ -54,9 +59,18 @@ export async function POST(request: Request) {
       );
     }
 
-    const body = (await request.json()) as InterviewApiRequest;
-    if (!isValidSessionId(body.sessionId)) {
+    const body = (await request.json().catch(() => null)) as InterviewApiRequest | null;
+    if (!body || typeof body !== "object" || !isValidSessionId(body.sessionId)) {
       return NextResponse.json({ error: "Invalid interview session." }, { status: 400 });
+    }
+
+    if (
+      (body.action === "clarify_question" ||
+        body.action === "evaluate_answer" ||
+        body.action === "summarize") &&
+      !(await getReservedInterviewSource(session.userId, body.sessionId))
+    ) {
+      return NextResponse.json({ error: "Interview session not found." }, { status: 404 });
     }
 
     switch (body.action) {
@@ -186,7 +200,7 @@ async function maybeRephraseQuestion(
     const parsed = parseStrictJson<{ text?: string }>(raw);
 
     if (!parsed?.text) {
-      console.error("Question rephrase JSON parse failed. Raw response:", raw);
+      console.error("Question rephrase JSON parse failed.");
       return question;
     }
 
@@ -248,7 +262,7 @@ async function generateFallbackQuestion(
     const parsed = parseStrictJson<{ text?: string; topic?: string }>(raw);
 
     if (!parsed?.text || !parsed.topic) {
-      console.error("Fallback question JSON parse failed. Raw response:", raw);
+      console.error("Fallback question JSON parse failed.");
       throw new Error("Invalid fallback question JSON.");
     }
 
@@ -303,7 +317,7 @@ async function evaluateAnswer(
     const parsed = parseStrictJson<Partial<EvaluationResult>>(raw);
 
     if (!parsed) {
-      console.error("Evaluation JSON parse failed. Raw response:", raw);
+      console.error("Evaluation JSON parse failed.");
       return fallbackEvaluation(body);
     }
 
@@ -318,7 +332,7 @@ function normalizeEvaluation(
   parsed: Partial<EvaluationResult>,
   followUpCount: number
 ): EvaluationResult {
-  const score = Math.max(0, Math.min(5, Math.round(Number(parsed.score ?? 0))));
+  const score = normalizeInterviewScore(parsed.score, 0, true);
   const needsFollowUp =
     followUpCount >= 1 ? false : Boolean(parsed.needsFollowUp && parsed.followUpQuestion);
 
@@ -393,7 +407,7 @@ async function summarizeSession(body: SummarizeRequest, userId: string): Promise
     const parsed = parseStrictJson<Partial<SessionSummary>>(raw);
 
     if (!parsed) {
-      console.error("Summary JSON parse failed. Raw response:", raw);
+      console.error("Summary JSON parse failed.");
       const fallback = fallbackSummary(body.results);
       await appendSessionLog(body, fallback.averageScore);
       await completeInterviewAttempt(userId, body.sessionId);
@@ -423,9 +437,7 @@ function normalizeSummary(
 ): SessionSummary {
   return {
     averageScore:
-      typeof parsed.averageScore === "number"
-        ? Number(parsed.averageScore.toFixed(1))
-        : calculateAverage(results),
+      normalizeInterviewScore(parsed.averageScore, calculateAverage(results)),
     overallSummary:
       typeof parsed.overallSummary === "string" && parsed.overallSummary.trim()
         ? parsed.overallSummary.trim()

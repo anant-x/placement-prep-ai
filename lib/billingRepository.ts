@@ -171,19 +171,24 @@ export async function getBillingOverview(userId: string): Promise<BillingOvervie
   };
 }
 
-export async function reserveInterviewAttempt(userId: string, sessionId: string) {
+export async function getReservedInterviewSource(userId: string, sessionId: string) {
   await ensureDatabaseSchema();
-  const sql = getSql();
-  const existing = (await sql.query(
+  const existing = (await getSql().query(
     `SELECT access_source FROM prepsetu_mock_attempts
      WHERE session_id = $1 AND user_id = $2
      LIMIT 1`,
     [sessionId, userId]
   )) as Array<{ access_source: "diagnostic" | "paid" | "institution" }>;
-  if (existing[0]) {
-    return { allowed: true, source: existing[0].access_source } as const;
+  return existing[0]?.access_source ?? null;
+}
+
+export async function reserveInterviewAttempt(userId: string, sessionId: string) {
+  const existing = await getReservedInterviewSource(userId, sessionId);
+  if (existing) {
+    return { allowed: true, source: existing } as const;
   }
 
+  const sql = getSql();
   const paidRows = (await sql.query(
     `WITH available AS (
        SELECT e.id, e.plan_id

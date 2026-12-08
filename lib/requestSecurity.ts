@@ -48,7 +48,8 @@ function isLoopbackHost(hostname: string) {
 }
 
 export function isJsonRequest(request: Request) {
-  return request.headers.get("content-type")?.toLowerCase().startsWith("application/json") ?? false;
+  const mediaType = request.headers.get("content-type")?.split(";", 1)[0].trim().toLowerCase();
+  return mediaType === "application/json";
 }
 
 export function getClientIdentifier(request: NextRequest | Request, email: string) {
