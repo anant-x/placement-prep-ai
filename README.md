@@ -1,29 +1,8 @@
-<div align="center">
-
-<img src="public/prepsetu-hero.png" alt="PrepSetu AI placement coach preview" width="100%" />
-
 # PrepSetu
 
 ### AI Placement Coach for Indian Engineers
 
 Practice realistic technical, HR, and coding interviews for Indian campus placements. PrepSetu gives students adaptive questions, AI scoring, follow-up prompts, interview history, and a personalised improvement plan.
-
-[![Live Website](https://img.shields.io/badge/Live%20Website-16A34A?style=for-the-badge&logo=vercel&logoColor=white)](https://placement-prep-ai-one.vercel.app)
-[![Start Mock Interview](https://img.shields.io/badge/Start%20Mock%20Interview-2563EB?style=for-the-badge)](https://placement-prep-ai-one.vercel.app/interview/setup)
-[![Sample Report](https://img.shields.io/badge/Sample%20Report-7C3AED?style=for-the-badge)](https://placement-prep-ai-one.vercel.app/sample-report)
-
-![Next.js](https://img.shields.io/badge/Next.js-15-111827?style=flat-square&logo=nextdotjs&logoColor=white)
-![React](https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-38BDF8?style=flat-square&logo=tailwindcss&logoColor=white)
-![Postgres](https://img.shields.io/badge/Neon-Postgres-00E599?style=flat-square&logo=postgresql&logoColor=111827)
-![Razorpay](https://img.shields.io/badge/Razorpay-Checkout-0B72E7?style=flat-square)
-![Stripe](https://img.shields.io/badge/Stripe-Checkout-635BFF?style=flat-square&logo=stripe&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-Ready-000000?style=flat-square&logo=vercel&logoColor=white)
-
-</div>
-
----
 
 ## Live Product
 
@@ -104,6 +83,12 @@ npm run dev
 ```
 
 Open <http://localhost:3000>.
+
+### First run
+
+Set `DATABASE_URL` in `.env.local` before running migrations. Use a development database, not the deployed site’s database. Once the server is running, open [Interview setup](http://localhost:3000/interview/setup). You can try the flow without enabling billing; set `ANTHROPIC_API_KEY` if you want model-generated evaluations instead of fallback results.
+
+Run `npm test` and `npm run typecheck` before committing changes.
 
 ## Environment Variables
 
